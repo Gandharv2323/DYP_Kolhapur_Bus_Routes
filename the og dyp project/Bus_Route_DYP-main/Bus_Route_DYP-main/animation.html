@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awesome 3D Animation Gallery</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #050505;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .scene {
+      width: 100vw;
+      height: 100vh;
+      perspective: 2500px; /* High perspective to view all images */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .carousel {
+      width: 250px;
+      height: 160px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotate 40s infinite linear;
+    }
+
+    .carousel:hover {
+      animation-play-state: paused;
+    }
+
+    .carousel img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+      -webkit-box-reflect: below 15px linear-gradient(transparent, transparent, rgba(0,0,0,0.3));
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .carousel img:hover {
+      border: 2px solid #00ffff;
+      box-shadow: 0 0 30px #00ffff, 0 0 50px #00ffff inset;
+      /* When hovering, we bring it slightly forward by increasing its scale */
+      /* Since it already has a transform in inline style, we will use a CSS variable to apply the hover scale */
+      transform: var(--base-transform) scale(1.3) !important;
+      z-index: 1000;
+      filter: brightness(1.2);
+    }
+
+    @keyframes rotate {
+      from { transform: rotateY(0deg) rotateX(-5deg); }
+      to { transform: rotateY(360deg) rotateX(-5deg); }
+    }
+    
+    .header-text {
+      position: absolute;
+      top: 5vh;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+      font-size: 3rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      text-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 30px;
+      left: 40px;
+      color: #00ffff;
+      text-decoration: none;
+      padding: 12px 25px;
+      border: 2px solid #00ffff;
+      border-radius: 30px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .back-btn:hover {
+      background: #00ffff;
+      color: #000;
+      box-shadow: 0 0 20px #00ffff;
+    }
+
+    /* Ambient background glow */
+    .glow {
+      position: absolute;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(0, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <a href="index.html" class="back-btn">← Back to Routes</a>
+  <div class="header-text">DYP Bus Routes 3D</div>
+  
+  <div class="scene">
+    <div class="carousel" id="carousel">
+      <!-- Images will be injected here via JavaScript -->
+    </div>
+  </div>
+
+  <script>
+    const carousel = document.getElementById('carousel');
+    const totalImages = 28;
+    const radius = 1100; // Distance from the center of rotation
+
+    for (let i = 1; i <= totalImages; i++) {
+      const img = document.createElement('img');
+      img.src = `${i}.png`; // Because images are 1.png, 2.png, etc.
+      img.alt = `Route ${i}`;
+      
+      const angle = (360 / totalImages) * i;
+      const baseTransform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+      
+      img.style.transform = baseTransform;
+      // Store the base transform in a CSS variable for the hover state to use
+      img.style.setProperty('--base-transform', baseTransform);
+      
+      carousel.appendChild(img);
+    }
+  </script>
+</body>
+</html>

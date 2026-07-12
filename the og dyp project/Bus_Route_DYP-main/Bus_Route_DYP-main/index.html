@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO Meta Tags -->
+  <title>Dr. D. Y. Patil Polytechnic | Diploma Engineering College in Kolhapur</title>
+  <meta name="description" content="Official website of Dr. D. Y. Patil Polytechnic, Kasaba Bawada, Kolhapur. Admissions, Diploma Courses, Placements, Departments, Faculty, AICTE Approved, MSBTE Affiliated.">
+  <meta name="keywords" content="DYP Polytechnic, DY Patil Polytechnic Kolhapur, Diploma Engineering, Polytechnic College Kolhapur, MSBTE College, AICTE Approved Polytechnic, Diploma Admission Maharashtra">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-color: #f5f5f7;
+      --text-color: #1d1d1f;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Liquid Background */
+    .liquid-bg {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      top: 0; left: 0;
+      background: radial-gradient(circle at 15% 50%, rgba(0, 113, 227, 0.08), transparent 50%),
+                  radial-gradient(circle at 85% 30%, rgba(94, 234, 212, 0.08), transparent 50%);
+      z-index: -1;
+      pointer-events: none;
+      animation: liquidAmbient 12s ease-in-out infinite alternate;
+    }
+    @keyframes liquidAmbient {
+      0% { transform: scale(1) translate(0px, 0px); }
+      100% { transform: scale(1.1) translate(-20px, 20px); }
+    }
+
+    .upper-bar {
+      background-color: rgba(29, 29, 31, 0.85); /* Apple dark nav */
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .upper-bar .logo { height: 80px; }
+
+    /* Top Poster Carousel */
+    .carousel-container { 
+      display: grid; 
+      max-width: 1400px; 
+      margin: 40px auto; 
+      border-radius: 24px; 
+      box-shadow: var(--shadow); 
+      width: calc(100% - 40px); 
+      background: transparent; 
+      overflow: hidden; 
+      position: relative; 
+    }
+    .carousel-slide { 
+      grid-area: 1 / 1; 
+      opacity: 0; 
+      visibility: hidden; 
+      transform: scale(1.02); 
+      transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), visibility 1.2s; 
+      z-index: 1; 
+    }
+    .carousel-slide.active { 
+      opacity: 1; 
+      visibility: visible; 
+      transform: scale(1); 
+      z-index: 2; 
+    }
+    .carousel-slide img { 
+      width: 100%; 
+      height: auto; 
+      object-fit: contain; 
+      display: block; 
+    }
+    .prev, .next { 
+      cursor: pointer; 
+      position: absolute; 
+      top: 50%; 
+      transform: translateY(-50%); 
+      color: rgba(255, 255, 255, 0.4); 
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4); 
+      font-weight: 300; 
+      font-size: 36px; 
+      transition: all 0.3s ease; 
+      user-select: none; 
+      background: transparent; 
+      border: none; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      width: 50px; 
+      height: 50px; 
+      z-index: 10; 
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+    .prev:hover, .next:hover { 
+      color: rgba(255, 255, 255, 0.9); 
+      transform: translateY(-50%) scale(1.1); 
+    }
+
+    h1.page-title {
+      text-align: center;
+      margin: 40px 0 5px;
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .page-subtitle {
+      text-align: center;
+      font-size: 24px;
+      color: #86868b;
+      margin-bottom: 20px;
+    }
+
+    /* Search Bar */
+    .search-container { 
+      max-width: 600px; 
+      margin: 0 auto 50px; 
+      position: relative; 
+      padding: 0 20px; 
+      z-index: 10; 
+    }
+    #searchInput { 
+      width: 100%; 
+      padding: 16px 20px 16px 50px; 
+      font-size: 18px; 
+      border: 1px solid rgba(0,0,0,0.1); 
+      border-radius: 30px; 
+      background: rgba(255, 255, 255, 0.5); 
+      backdrop-filter: blur(10px); 
+      -webkit-backdrop-filter: blur(10px); 
+      color: var(--text-color); 
+      transition: all 0.3s ease; 
+      outline: none; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02); 
+    }
+    #searchInput:focus { 
+      background: rgba(255,255,255,0.8); 
+      border-color: #0071e3; 
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.2); 
+    }
+    .search-icon { 
+      position: absolute; 
+      left: 35px; 
+      top: 50%; 
+      transform: translateY(-50%); 
+      width: 20px; 
+      height: 20px; 
+      color: #86868b; 
+      pointer-events: none; 
+    }
+
+    /* Clean Horizontal Gallery */
+    .route-gallery {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 40px;
+      padding: 40px;
+      max-width: 1400px;
+      margin: 0 auto 50px auto;
+      /* Scrollbar hiding */
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      /* Smooth scrolling */
+      scroll-behavior: smooth;
+    }
+    .route-gallery::-webkit-scrollbar {
+      display: none;
+    }
+    
+    /* Spacer pseudos to enable centering when few items, but normal scroll when many */
+    .route-gallery::before,
+    .route-gallery::after {
+      content: '';
+      margin: auto;
+    }
+
+    .route-gallery a {
+      /* Exactly 3 cards visible (100% - 2 gaps of 40px) / 3 */
+      flex: 0 0 calc((100% - 80px) / 3);
+      text-decoration: none;
+      display: block;
+      border-radius: 24px;
+    }
+
+    /* Apple Glass Button */
+    .route-button {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Liquid glass shine */
+    .route-button::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -150%;
+      width: 50%; height: 100%;
+      background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-25deg);
+      transition: none;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .route-gallery a:hover .route-button {
+      transform: scale(1.05) translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      background-color: rgba(255, 255, 255, 0.5);
+      border-color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .route-gallery a:hover .route-button::after {
+      animation: glassShine 2.5s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    
+    @keyframes glassShine {
+      0% { left: -150%; }
+      100% { left: 200%; }
+    }
+
+    /* Scroll Reveal Animation with Liquid feel (Group Wave) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px) scale(0.95);
+      filter: blur(10px);
+      transition: opacity 1.2s cubic-bezier(0.19, 1, 0.22, 1), 
+                  transform 1.2s cubic-bezier(0.19, 1, 0.22, 1),
+                  filter 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+    
+    .route-gallery a.hidden {
+      display: none !important;
+    }
+
+    /* Compact Footer */
+    .main-footer {
+      background-color: #001f3f;
+      color: #cccccc;
+      padding: 18px 5vw;
+      position: relative;
+      z-index: 10;
+      font-size: 13px;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .footer-name {
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 14px;
+    }
+    .footer-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .footer-contact-row a {
+      color: #aaaaaa;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-contact-row a:hover { color: #00ffff; }
+    .footer-contact-row i { color: #00ffff; margin-right: 5px; }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: 13px;
+      transition: all 0.25s ease;
+    }
+    .footer-social a:hover {
+      background: #00ffff;
+      color: #001f3f;
+      transform: translateY(-2px);
+    }
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Mobile Optimization */
+    @media (max-width: 768px) {
+      .upper-bar { padding: 15px 0; }
+      .upper-bar .logo { height: 60px; }
+      .carousel-container { margin: 15px auto; width: calc(100% - 20px); border-radius: 12px; }
+      .prev, .next { font-size: 24px; width: 35px; height: 35px; }
+      h1.page-title { font-size: 36px; margin: 20px 0 5px; }
+      .page-subtitle { font-size: 18px; margin-bottom: 20px; }
+      .search-container { margin-bottom: 20px; padding: 0 15px; }
+      #searchInput { font-size: 16px; padding: 14px 15px 14px 45px; }
+      .search-icon { left: 30px; width: 18px; height: 18px; top: 50%; transform: translateY(-50%); }
+      .route-gallery { padding: 15px; gap: 15px; margin-bottom: 30px; }
+      .route-gallery a { flex: 0 0 60vw; /* Show 1.5 cards at a time */ border-radius: 12px; }
+      .route-button { border-radius: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Startup Modal -->
+  <div id="startup-modal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0, 31, 63, 0.3); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 0.4s ease;">
+    <div style="position: relative; max-width: 90%; max-height: 90%;">
+      <span id="close-modal" style="position: absolute; top: -15px; right: -15px; background: white; color: #001f3f; border-radius: 50%; width: 35px; height: 35px; display: flex; justify-content: center; align-items: center; font-weight: bold; cursor: pointer; font-size: 24px; box-shadow: 0 0 15px rgba(0,0,0,0.5); z-index: 10000;">&times;</span>
+      <img src="Poster%20main%20home.jpeg" alt="Welcome Poster" style="max-width: 100%; max-height: 85vh; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.6);">
+    </div>
+  </div>
+
+  <div class="liquid-bg"></div>
+
+  <nav class="upper-bar">
+    <img src="logo2.png" alt="College Logo" class="logo">
+  </nav>
+
+  <!-- Top Poster Carousel -->
+  <div class="carousel-container">
+    <div class="carousel-slide fade"><img src="poster1.jpeg" alt="Poster 1"></div>
+    <div class="carousel-slide fade"><img src="poster2.jpg" alt="Poster 2"></div>
+    <div class="carousel-slide fade"><img src="poster3.jpg" alt="Poster 3"></div>
+    <div class="carousel-slide fade"><img src="poster4.jpeg" alt="Poster 4"></div>
+    <div class="carousel-slide fade"><img src="poster5.jpeg" alt="Poster 5"></div>
+    <div class="carousel-slide fade"><img src="poster6.jpeg" alt="Poster 6"></div>
+    <button class="prev" onclick="plusSlides(-1)">❮</button>
+    <button class="next" onclick="plusSlides(1)">❯</button>
+  </div>
+
+  <h1 class="page-title">College Bus Routes</h1>
+  <p class="page-subtitle">Interactive Liquid Glass Experience</p>
+
+  <!-- Search Bar -->
+  <div class="search-container">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search for your route (e.g. Ashta, Sangli)..." />
+  </div>
+
+  <!-- Horizontal Scrolling Gallery -->
+  <div class="route-gallery" id="gallery">
+    <!-- Populated by JS -->
+  </div>
+
+  <footer class="main-footer">
+    <div class="footer-row">
+      <span class="footer-name">Dr. D. Y. Patil Polytechnic, Kolhapur</span>
+      <div class="footer-contact-row">
+        <span><i class="fa-solid fa-phone"></i>(0231) 2601235 / 2601236</span>
+        <a href="mailto:info@dypgroup.edu.in"><i class="fa-solid fa-envelope"></i>info@dypgroup.edu.in</a>
+        <a href="https://dypp.dypgroup.edu.in/" target="_blank"><i class="fa-solid fa-globe"></i>dypp.dypgroup.edu.in</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/dyppkop/" target="_blank" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/dypcet_official/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/company/d-y-patil-group-kolhapur/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div class="footer-copy">&copy; 2026 Dr. D. Y. Patil Polytechnic, Kolhapur. All Rights Reserved. &nbsp;|&nbsp; Approved by AICTE &bull; Affiliated to MSBTE</div>
+  </footer>
+
+  <script>
+    const gallery = document.getElementById('gallery');
+
+    const spreadsheetLinks = [
+      "https://docs.google.com/spreadsheets/d/1IqSjWWVOCS8SpeE6u4qwDKhWFuk8mP6v/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1yRVuJierxddJq_bvhKQmNUf99vn6C5OG/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1zVI879pN9pFF7gL_kwGBtZpI5QxCmru2/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1XvbLOStTEES1IaoLF0iGQEXwxIFCfm6J/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1n0vkV5WtYhR3hbnCEY8tidiMh7Vb04Sh/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1tTg37-LM6kUWnyhMUDu7tC3saonBjMoB/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1Mtz48NejxpTV1M8Rx0Gm3QGuWJtyqpg2/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1uOVi7AkIqkNwnlhflQ9gAnzQg1LjaSzo/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1FIWow0PjlKf2vQIlQ8SNRnOqgCfvNXKE/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1kGbWUPMwnN522r69xVSZUd62mnhlSjvD/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1rBiiZLyTb_40n4Iy2tRqxX_tAMoY8UNf/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1bahNgTPFvhcBMAnRQDNeF2TysD2xzel7/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/132N3vYq5h7VD4EajgW2Ig6pQqUtQCL70/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1qTx-X42xa2zU6EBFqh4Tw8w-JtxKl6Lx/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1z6ll1vuGUw5gGj3OyEmDsUjInPnLON9J/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1RAknriTkzYvviHZCH51gD_zmA7coJRIe/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/13WnzMfVOyWjLJZX1moOPhJh8maD1lODM/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1dPj-JKbQR4-xIdjwwd5a9I4kAWGkdXbg/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1YCI1S1F97_R0_vwwey-whoAC4NMs66sP/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1cCiABBxcmyRZDMNfdwJWZz4DFPEfMGwt/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1zHPg6jc91t5UZnNmvpWla-3ugZo7wVFE/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1rCBxPLPjXvjxIBibpRJuEMrSGMeP-UgX/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/11-XqgD_vSccbemnI7t_tmf3Ai4jbv9ed/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1ovvbMO_1sda1wA4Fz0vndMR76EoxM2x7/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1DfLXih_I__s-JfEQoe_7dKcdkeBIWvJD/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1xe4PYt1tZkqOs8CMFIz-jR8EeMw7vGfO/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1lPI-pVDBFg0nDgcDaM4JQk-lPMqf_xt5/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true",
+      "https://docs.google.com/spreadsheets/d/1RgXnoZGNT9riDlJklNiW9fk62ho_3YCd/edit?usp=sharing&ouid=113525499880610720373&rtpof=true&sd=true"
+    ];
+
+    const cardNames = [
+        "Islampur", "Ashta", "Sangli", "Ichalkaranji", "Shivanak Wadi", "Hupri", 
+        "Vasagade", "Kenwade", "Kagal", "Gokulshigaon MIDC", "Gargoti", "Mudaltittha", 
+        "Shyewadi", "Bhogavti", "Rashi Ade", "Kuditre", "Kale", "Malkapur", "Bidshed", 
+        "Kotoli", "Nana Patil Nagar", "Shalini Pales", "Washing Naka", "Nagaon", 
+        "Shantiniketan", "Kalamba", "Hockey Stadium", "Sambhaji Nagar"
+    ];
+
+    // Generate Cards
+    cardNames.forEach((name, i) => {
+      let a = document.createElement('a');
+      a.href = spreadsheetLinks[i]; // Open the Google Spreadsheet link
+      a.target = '_blank';
+      a.setAttribute('data-name', name);
+      
+      let btn = document.createElement('div');
+      btn.className = 'route-button';
+      btn.style.backgroundImage = `url('${i+1}.png')`;
+      
+      a.appendChild(btn);
+      gallery.appendChild(a);
+    });
+
+    // Native Wheel Scroll Hijacking (Horizontal scroll inside gallery)
+    gallery.addEventListener('wheel', (evt) => {
+      evt.preventDefault();
+      gallery.scrollLeft += evt.deltaY + evt.deltaX;
+    }, {passive: false});
+
+    // Auto Linear Animation (Slow Ping-Pong Scroll)
+    let autoScrollSpeed = 1.5; // pixels per frame (increased speed)
+    let isHoveringGallery = false;
+
+    gallery.addEventListener('mouseenter', () => isHoveringGallery = true);
+    gallery.addEventListener('mouseleave', () => isHoveringGallery = false);
+    gallery.addEventListener('touchstart', () => isHoveringGallery = true, {passive: true});
+    gallery.addEventListener('touchend', () => setTimeout(() => isHoveringGallery = false, 1000), {passive: true});
+
+    function autoScrollGallery() {
+      if (!isHoveringGallery && gallery.scrollWidth > gallery.clientWidth) {
+        gallery.scrollLeft += autoScrollSpeed;
+        // Bounce back logic
+        if (gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 1) {
+          autoScrollSpeed = -1.5;
+        } else if (gallery.scrollLeft <= 0) {
+          autoScrollSpeed = 1.5;
+        }
+      }
+      requestAnimationFrame(autoScrollGallery);
+    }
+    
+    // Start auto-scroll after initial load animation
+    setTimeout(() => {
+      requestAnimationFrame(autoScrollGallery);
+    }, 2000);
+
+    // Top Carousel Logic
+    let slideIndex = 1;
+    function plusSlides(n) { showSlides(slideIndex += n); }
+    function showSlides(n) {
+      let slides = document.getElementsByClassName("carousel-slide");
+      if (slides.length === 0) return;
+      if (n > slides.length) { slideIndex = 1 }
+      if (n < 1) { slideIndex = slides.length }
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].classList.remove("active");
+        slides[i].style.display = "";
+      }
+      slides[slideIndex - 1].classList.add("active");
+    }
+    showSlides(slideIndex);
+    setInterval(() => { plusSlides(1); }, 6000);
+
+    // Group Reveal Logic (Continuous Staggered Wave)
+    function initReveal() {
+      const routes = document.querySelectorAll('.route-gallery a');
+      
+      routes.forEach((route, index) => {
+        route.classList.add('reveal');
+        route.style.transitionDelay = `${index * 0.06}s`; // Group stagger wave
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          routes.forEach(route => route.classList.add('active'));
+          observer.unobserve(gallery);
+        }
+      }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      });
+
+      if (gallery) {
+        observer.observe(gallery);
+      }
+    }
+    // Small delay to let DOM paint
+    setTimeout(initReveal, 100);
+
+    // Search Logic (Clean native flex centering)
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        const term = e.target.value.toLowerCase().trim();
+        const routes = document.querySelectorAll('.route-gallery a');
+        
+        routes.forEach((route) => {
+          const name = (route.getAttribute('data-name') || "").toLowerCase();
+          if (name.includes(term) || term === "") {
+              route.classList.remove('hidden');
+          } else {
+              route.classList.add('hidden');
+          }
+        });
+        
+        // Reset scroll position to extreme left (which is effectively center because of flex margins)
+        gallery.scrollLeft = 0;
+      });
+    }
+
+    // Startup Modal Logic
+    const startupModal = document.getElementById('startup-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    if (startupModal && closeModalBtn) {
+      closeModalBtn.addEventListener('click', () => {
+        startupModal.style.opacity = '0';
+        setTimeout(() => {
+          startupModal.style.display = 'none';
+        }, 400); // Wait for transition
+      });
+    }
+  </script>
+</body>
+</html>
