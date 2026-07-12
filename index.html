@@ -370,42 +370,35 @@
 
     /* Marquee track */
     .marquee-viewport {
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
       position: relative;
       width: 100%;
       cursor: grab;
+      scroll-behavior: auto;
     }
-    .marquee-viewport::before,
-    .marquee-viewport::after {
-      content: '';
-      position: absolute;
-      top: 0; bottom: 0;
-      width: 120px;
-      z-index: 20;
-      pointer-events: none;
+    
+    /* Custom Scrollbar for better aesthetics */
+    .marquee-viewport::-webkit-scrollbar {
+      height: 8px;
     }
-    .marquee-viewport::before {
-      left: 0;
-      background: linear-gradient(to right, rgba(235,240,255,0.95) 0%, transparent 100%);
+    .marquee-viewport::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
     }
-    .marquee-viewport::after {
-      right: 0;
-      background: linear-gradient(to left, rgba(235,240,255,0.95) 0%, transparent 100%);
+    .marquee-viewport::-webkit-scrollbar-thumb {
+      background: rgba(11, 42, 107, 0.3);
+      border-radius: 10px;
     }
+    .marquee-viewport::-webkit-scrollbar-thumb:hover {
+      background: rgba(11, 42, 107, 0.5);
+    }
+    
     .marquee-track {
       display: flex;
       gap: 1.5rem;
       padding: 2rem 3rem 2.5rem;
       width: max-content;
-      animation: marqueeSlide 55s linear infinite;
-    }
-    .marquee-track.paused,
-    .marquee-viewport:hover .marquee-track {
-      animation-play-state: paused;
-    }
-    @keyframes marqueeSlide {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
     }
 
     /* Liquid Glass Route Cards */
@@ -428,29 +421,6 @@
       text-decoration: none;
       color: inherit;
       position: relative;
-    }
-    /* Shimmer sweep on hover */
-    .route-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: -100%;
-      width: 60%; height: 100%;
-      background: linear-gradient(
-        105deg,
-        transparent 20%,
-        rgba(255,255,255,0.5) 50%,
-        transparent 80%
-      );
-      z-index: 5;
-      pointer-events: none;
-      transition: none;
-    }
-    .route-card:hover::before {
-      animation: cardShimmer 0.8s ease forwards;
-    }
-    @keyframes cardShimmer {
-      0%   { left: -100%; }
-      100% { left: 150%; }
     }
     .route-card:hover {
       transform: translateY(-10px) scale(1.02);
@@ -646,8 +616,6 @@
       .section-header { padding: 0 1.5rem 1rem; flex-direction: column; gap: 10px; align-items: flex-start; }
       .section-header h2 { font-size: 1.3rem; }
       .marquee-track { padding: 1.5rem 1rem 2rem; gap: 1rem; }
-      .marquee-viewport::before, .marquee-viewport::after { width: 40px; }
-      
       .route-card { flex: 0 0 240px; border-radius: 18px; }
       .card-header { padding: 1rem 1.2rem 0.8rem; }
       .card-route-name { font-size: 1rem; }
@@ -854,21 +822,77 @@
       // Duplicate for seamless infinite loop
       track.innerHTML = cardHTML + cardHTML;
 
-      // Adjust animation duration based on count (more cards = slower)
-      const duration = Math.max(50, list.length * 7);
-      track.style.animationDuration = duration + 's';
-      track.classList.remove('paused');
+      // Reset scroll position on render
+      viewport.scrollLeft = 0;
     }
     renderMarquee(allRoutes);
+
+    // Auto-scroll loop for the viewport
+    let autoScrollSpeed = 0.5;
+    let isHovering = false;
+    let isSearching = false;
+
+    // Pause on hover
+    viewport.addEventListener('mouseenter', () => isHovering = true);
+    viewport.addEventListener('mouseleave', () => { isHovering = false; isDown = false; });
+    viewport.addEventListener('touchstart', () => isHovering = true, { passive: true });
+    viewport.addEventListener('touchend', () => setTimeout(() => isHovering = false, 1500), { passive: true });
+
+    // Mouse drag to scroll
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    viewport.addEventListener('mousedown', (e) => {
+      isDown = true;
+      viewport.style.cursor = 'grabbing';
+      startX = e.pageX - viewport.offsetLeft;
+      scrollLeft = viewport.scrollLeft;
+    });
+    
+    viewport.addEventListener('mouseup', () => {
+      isDown = false;
+      viewport.style.cursor = 'grab';
+    });
+    
+    viewport.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - viewport.offsetLeft;
+      const walk = (x - startX) * 2; // Scroll speed multiplier
+      viewport.scrollLeft = scrollLeft - walk;
+    });
+
+    // Mouse wheel to scroll horizontally
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      // Added a small multiplier for smoother wheel scrolling
+      viewport.scrollLeft += (e.deltaY || e.deltaX) * 1.5;
+    });
+
+    function autoScroll() {
+      if (!isHovering && !isSearching && track.children.length > allRoutes.length) {
+        viewport.scrollLeft += autoScrollSpeed;
+        // The track has duplicated cards. When we scroll past the first half, instantly jump back to 0.
+        // We use scrollWidth / 2 because the content is exactly duplicated.
+        if (viewport.scrollLeft >= track.scrollWidth / 2) {
+          viewport.scrollLeft -= track.scrollWidth / 2;
+        }
+      }
+      requestAnimationFrame(autoScroll);
+    }
+    requestAnimationFrame(autoScroll);
 
     // Search — filter + pause animation to show grid when active
     const searchInput = document.getElementById('searchInput');
     searchInput.addEventListener('input', (e) => {
       const q = e.target.value.toLowerCase().trim();
       if (q === '') {
+        isSearching = false;
         renderMarquee(allRoutes);
         return;
       }
+      isSearching = true;
       const filtered = allRoutes.filter(r =>
         r.name.toLowerCase().includes(q) || r.no.includes(q) ||
         r.driver.toLowerCase().includes(q) || r.id.toLowerCase().includes(q)
@@ -883,10 +907,8 @@
         viewport.style.display = 'none';
         return;
       }
-      // Show filtered cards without duplication, paused
+      // Show filtered cards without duplication
       track.innerHTML = filtered.map(r => buildCard(r)).join('');
-      track.style.animationDuration = '0s';
-      track.classList.add('paused');
     });
 
 
